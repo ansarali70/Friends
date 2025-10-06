@@ -3,26 +3,48 @@
 <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
   <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+  <div class="form-group">
+    <%= f.text_field :first_name, class: "form-control", placeholder: "First Name" %>
   </div>
 
-  <div class="field">
+  <div class="form-group">
+    <%= f.text_field :last_name, class: "form-control", placeholder: "Last Name" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.select :gender, User.genders.keys.map { |g| [g.titleize, g] }, { prompt: "Select Gender" }, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :email %><br>
+    <%= f.email_field :email, class: "form-control", placeholder: "Email", autofocus: true, autocomplete: "email" %>
+  </div>
+
+  <div class="form-group">
     <%= f.label :password %>
     <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
+      <em>(<%= @minimum_password_length %> characters minimum)</em>
+    <% end %><br>
+    <%= f.password_field :password, class: "form-control", placeholder: "Password", autocomplete: "new-password" %>
   </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+  <div class="form-group">
+    <%= f.label :password_confirmation %><br>
+    <%= f.password_field :password_confirmation, class: "form-control", placeholder: "Confirm Password", autocomplete: "new-password" %>
   </div>
+  
+  <div id="phones">
+    <%= f.fields_for :phones do |phone_form| %>
+      <div class="phone-field form-group">
+        <%= phone_form.label :number %>
+        <%= phone_form.text_field :number, class: "form-control", placeholder: "Phone Number" %>
+      </div>
+    <% end %>
+  </div>
+
 
   <div class="actions">
-    <%= f.submit "Sign up" %>
+    <%= f.submit "Sign up", class: "btn btn-dark" %>
   </div>
 <% end %>
 

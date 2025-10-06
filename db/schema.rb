@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_02_095304) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_06_095517) do
+  create_table "companions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "colleague_id", null: false
+    t.index ["colleague_id"], name: "index_companions_on_colleague_id"
+    t.index ["user_id"], name: "index_companions_on_user_id"
+  end
+
   create_table "friends", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -23,6 +32,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_02_095304) do
     t.index ["user_id"], name: "index_friends_on_user_id"
   end
 
+  create_table "phones", force: :cascade do |t|
+    t.string "number"
+    t.string "phoneable_type", null: false
+    t.integer "phoneable_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["phoneable_type", "phoneable_id"], name: "index_phones_on_phoneable"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -31,7 +49,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_02_095304) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "first_name"
+    t.string "last_name"
+    t.integer "gender", default: 0, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "companions", "users"
+  add_foreign_key "companions", "users", column: "colleague_id"
 end
